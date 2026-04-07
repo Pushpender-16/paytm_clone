@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Navigation Menu</title>
+    <!-- Tailwind CSS CDN for quick base styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ----------------------------------------------------- */
+        /* --- 1. Custom CSS for Magic Navigation Bar Effect --- */
+        /* ----------------------------------------------------- */
+
+        /* Basic Setup and Styling */
+         body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1e1e2d; /* Dark background */
+            font-family: 'Inter', sans-serif;
+        } 
+
+        /* Navigation Container */
+         .navigation {
+            position: relative;
+            display: flex;
+            width: 400px;
+            height: 70px;
+            background: #282836;
+            border-radius: 10px;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        } 
+
+        .navigation ul {
+            display: flex;
+            width: 350px; /* Adjusted width for five items */
+            padding: 0;
+            margin: 0;
+            list-style: none; /* Remove bullet points */
+        }
+
+        .navigation ul li {
+            position: relative;
+            list-style: none;
+            width: 70px; /* Distribute width equally */
+            height: 70px;
+            z-index: 1; /* Keep items above the indicator */
+        }
+
+        .navigation ul li a {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 100%;
+            text-align: center;
+            font-weight: 500;
+            text-decoration: none; /* Remove underline from links */
+        }
+
+        /* Icon Styling */
+        .navigation ul li a .icon {
+            position: relative;
+            display: block;
+            line-height: 75px;
+            font-size: 1.5em;
+            text-align: center;
+            transition: 0.5s;
+            color: #ccc; /* Default icon color */
+        } 
+
+        /* Text Styling */
+        .navigation ul li a .text {
+            position: absolute;
+            color: #fff;
+            font-weight: 400;
+            font-size: 0.75em;
+            letter-spacing: 0.05em;
+            transition: 0.5s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Active State - When the item is selected */
+         .navigation ul li.active a .icon {
+            transform: translateY(-32px); /* Move icon up */
+            color: #2196f3; /* Active icon color */
+         }
+            .navigation ul li.active a .text {
+            opacity: 1; /* Show text */
+            transform: translateY(10px); /* Move text down */
+        } 
+        
+        /* ------------------------------------------- */
+        /* --- 2. The Magic Indicator (The Dot) --- */
+        /* ------------------------------------------- */
+
+        .navigation .indicator {
+            position: absolute;
+            top: -50%;
+            width: 70px;
+            height: 70px;
+            background: #2195f3; /* Indicator color */
+            border-radius: 50%;
+            border: 6px solid #1e1e2d; /* Border matches the body background */
+            transition: 0.5s;
+        }
+
+        /* Inner White Highlight */
+        .navigation .indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -22px;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            border-top-right-radius: 20px;
+            box-shadow: 1px -10px 0 0 #1e1e2d; /* Creates the cut-out effect */
+        }
+
+        .navigation .indicator::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -22px;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            border-top-left-radius: 20px;
+            box-shadow: -1px -10px 0 0 #1e1e2d; /* Creates the cut-out effect */
+        }
+
+        /* ------------------------------------------- */
+        /* --- 3. JavaScript Controlled Indicator Movement --- */
+        /* The indicator moves based on which <li> is active */
+        /* ------------------------------------------- */
+        
+        /* Positioning for Item 1 (Home) - Default */
+        .navigation ul li:nth-child(1).active ~ .indicator {
+            transform: translateX(calc(70px * 0));
+        }
+
+        /* Positioning for Item 2 (Profile) */
+        .navigation ul li:nth-child(2).active ~ .indicator {
+            transform: translateX(calc(70px * 1));
+        }
+
+        /* Positioning for Item 3 (Message) */
+        .navigation ul li:nth-child(3).active ~ .indicator {
+            transform: translateX(calc(70px * 2));
+        }
+
+        /* Positioning for Item 4 (Camera - Corrected from Carmea) */
+        .navigation ul li:nth-child(4).active ~ .indicator {
+            transform: translateX(calc(70px * 3));
+        }
+
+        /* Positioning for Item 5 (Settings - Corrected from Sitting) */
+        .navigation ul li:nth-child(5).active ~ .indicator {
+            transform: translateX(calc(70px * 4));
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HTML Structure -->
+    <div class="navigation">
+        <ul id="navigation-list">
+            <!-- Note: Only the first item is active initially -->
+            <li class="list active" data-index="0">
+                <a href="#">
+                    <span class="icon">
+                        <!-- Corrected ion-icon name -->
+                        <ion-icon  style="color: beige;"   name="home-outline"></ion-icon> 
+                    </span>
+                    <span class="text">Home</span>
+                </a>
+            </li>
+
+            <li class="list" data-index="1">
+                <a href="#">
+                    <span class="icon">
+                        <ion-icon  style="color: beige;"   name="person-outline"></ion-icon> 
+                    </span>
+                    <span class="text">Profile</span>
+                </a>
+            </li>
+
+            <li class="list" data-index="2">
+                <a href="#">
+                    <span class="icon">
+                        <!-- Corrected ion-icon name -->
+                        <ion-icon  style="color: beige;"    style="color: beige;" name="chatbubbles-outline"></ion-icon> 
+                    </span>
+                    <span class="text">Message</span>
+                </a>
+            </li>
+
+            <li class="list" data-index="3">
+                <a href="#">
+                    <span class="icon">
+                        <!-- Corrected ion-icon name -->
+                        <ion-icon  style="color: beige;"   name="camera-outline"></ion-icon> 
+                    </span>
+                    <span class="text">Camera</span>
+                </a>
+            </li>
+
+            <li class="list" data-index="4">
+                <a href="#">
+                    <span class="icon">
+                        <!-- Corrected ion-icon name -->
+                        <ion-icon  style="color: beige;"   name="settings-outline"></ion-icon> 
+                    </span>
+                    <span class="text">Settings</span>
+                </a>
+            </li>
+            
+            <!-- The Magic Indicator Element -->
+            <div class="indicator"></div>
+        </ul>
+    </div>
+
+    <!-- IonIcons Script -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <script>
+        // --- JavaScript (Interaction Logic) ---
+        
+        // 1. Get all list items
+        const listItems = document.querySelectorAll('.navigation ul li.list');
+        
+        // 2. Function to handle the menu activation
+        function setActiveLink(event) {
+            // Remove the 'active' class from all list items
+            listItems.forEach(item => item.classList.remove('active'));
+            
+            // Add the 'active' class to the clicked list item
+            this.classList.add('active');
+        }
+
+        // 3. Attach the click event listener to each list item
+        listItems.forEach(item => {
+            // We listen for the click on the <li> element itself
+            item.addEventListener('click', setActiveLink);
+        });
+
+        // Optional: Ensure the indicator starts at the correct position on load
+        window.onload = function() {
+            // Find the initially active item and force a re-render/re-application of the CSS rules
+            const initialActive = document.querySelector('.navigation ul li.active');
+            if (initialActive) {
+                // By simply accessing the element's classList, the browser re-evaluates the CSS transitions
+                initialActive.classList.add('active'); 
+            }
+        };
+
+    </script>
+</body>
+</html>
